@@ -3,7 +3,7 @@ schema_version: 1
 context:
   repo_name: gz-common
   component_name: common
-  version: 5.7.1
+  version: 5.9.0
   major_version: "5"
   name: ${{ repo_name ~ major_version }}
   component_version: ${{ component_name ~ major_version }}
@@ -15,19 +15,16 @@ recipe:
 
 source:
   - url: https://github.com/gazebosim/${{ repo_name }}/archive/${{ repo_name }}${{ major_version }}_${{ version }}.tar.gz
-    sha256: 85e7e334d2ce76ea25a6f912f64c0e462ee4fa0e5661588024e8d34a1187070c
+    sha256: 919f8f84a19d262daaaf6d08d61d7966b9522ba99faff77c29d2b43a355ffb82
     patches:
       - if: linux
         then:
           - librt_linkage.patch
       - macro_path_binary_relocation.patch
       - apple_disable_profiler_error_test.patch
-      - 660.patch
-      # missing <cstdint> includes, which newer compilers no longer pull in (gazebosim/gz-common#672)
-      - 672.patch
 
 build:
-  number: 11
+  number: 0
 
 outputs:
   - package:
@@ -45,7 +42,7 @@ outputs:
         - ${{ stdlib("c") }}
         - ninja
         - cmake
-        - pkg-config
+        - pkgconf
       host:
         - libgz-math7
         - libgz-cmake3
