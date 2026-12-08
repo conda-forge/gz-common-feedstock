@@ -34,5 +34,6 @@ if [[ "${CONDA_BUILD_CROSS_COMPILATION:-}" != "1" || "${CROSSCOMPILING_EMULATOR}
   # PERFORMANCE_* are performance tests, let's disable them as we can't assume 
   # anything related to the speed of the CI machines
   # SignalHandler disabled due to https://github.com/gazebosim/gz-common/issues/644#issuecomment-2381358169
-  ctest --output-on-failure -C Release -E "PERFORMANCE_|SignalHandler"
+  # PROJ_NETWORK=OFF keeps the Dem tests from downloading PROJ grids
+  PROJ_NETWORK=OFF ctest --output-on-failure -C Release -E "PERFORMANCE_|SignalHandler"
 fi
